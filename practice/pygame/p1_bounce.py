@@ -9,6 +9,34 @@ Task: a ball moves diagonally and BOUNCES off all 4 walls.
 3. "Your turn": make the change from the guide, so this file shows YOUR work.
 4. Push your practice (see the end of 03-PRACTICE.md).
 """
-import pygame
 
-# Type the rest of the code from the guide here.
+import pygame
+WIDTH, HEIGHT = 800, 600
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption("Bouncing Ball")
+clock = pygame.time.Clock()
+
+ball = pygame.Rect(100, 100, 70, 70)
+dx, dy = 8, 7
+
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+
+    ball.x += dx
+    ball.y += dy
+
+    if ball.left < 0 or ball.right > WIDTH:
+        dx = -dx
+
+    if ball.top < 0 or ball.bottom > HEIGHT:
+        dy = -dy
+
+    screen.fill((20, 20, 35))
+    pygame.draw.ellipse(screen, (160, 32, 240), ball)
+    pygame.display.flip()
+    clock.tick(60)
+
+pygame.quit()
